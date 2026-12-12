@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-  "https://veditoplay.vercel.app";
+  "https://veditoplay.pdfedito.net";
 
 export const SITE_NAME = "VeditoPlay";
 export const SITE_TAGLINE = "Your Personal Video Player.";
@@ -13,15 +13,22 @@ export function buildPageMetadata({
   title,
   description,
   path,
+  keywords,
+  absoluteTitle = false,
 }: {
   title: string;
   description: string;
   path: string;
+  keywords?: string[];
+  absoluteTitle?: boolean;
 }): Metadata {
   const canonical = `${SITE_URL}${path === "/" ? "" : path}`;
+  const fullTitle = absoluteTitle ? { absolute: title } : title;
+
   return {
-    title,
+    title: fullTitle,
     description,
+    keywords,
     alternates: {
       canonical,
     },
@@ -30,8 +37,15 @@ export function buildPageMetadata({
       description,
       url: canonical,
       siteName: SITE_NAME,
+      locale: "en_US",
       type: "website",
       images: [
+        {
+          url: `${SITE_URL}/og-image.png`,
+          width: 1440,
+          height: 900,
+          alt: "VeditoPlay free browser video player interface playing local video with SRT subtitles",
+        },
         {
           url: `${SITE_URL}/icons/icon-512.png`,
           width: 512,
@@ -41,10 +55,10 @@ export function buildPageMetadata({
       ],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title,
       description,
-      images: [`${SITE_URL}/icons/icon-512.png`],
+      images: [`${SITE_URL}/og-image.png`],
     },
   };
 }

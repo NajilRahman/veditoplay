@@ -3,28 +3,49 @@ import Link from "next/link";
 import { PublicFooter } from "@/components/home/PublicFooter";
 import { PublicHeader } from "@/components/home/PublicHeader";
 import { VEDITOPLAY_FAQS } from "@/lib/faq-data";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, SITE_URL } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "FAQ - VeditoPlay Local Video Player",
+  title: "FAQ - Free Online Local Video Player Questions",
   description:
-    "Frequently asked questions about VeditoPlay: local file privacy, supported video formats, SRT/VTT subtitles, offline PWA installation, and device compatibility.",
+    "Frequently asked questions about VeditoPlay: free local video playback, privacy with zero uploads, supported formats, SRT/VTT subtitles, and offline PWA installation.",
   path: "/faq",
+  keywords: [
+    "veditoplay faq",
+    "is veditoplay free",
+    "play local videos without uploading",
+    "free browser video player supported formats",
+  ],
 });
 
 export default function FaqPage() {
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: VEDITOPLAY_FAQS.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-      },
-    })),
-  };
+  const structuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: VEDITOPLAY_FAQS.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "FAQ",
+          item: `${SITE_URL}/faq`,
+        },
+      ],
+    },
+  ];
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--vp-bg)] text-[var(--vp-text)]">
@@ -77,7 +98,7 @@ export default function FaqPage() {
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
     </div>
   );

@@ -12,17 +12,17 @@ export const VEDITOPLAY_FAQS: FaqEntry[] = [
   {
     question: "Is VeditoPlay free?",
     answer:
-      "Yes. VeditoPlay is completely free to use with no subscriptions, no user accounts, and no feature paywalls.",
+      "Yes. VeditoPlay is 100% free to use with no subscriptions, no user accounts, no watermarks, and no feature paywalls.",
   },
   {
     question: "Does VeditoPlay upload my videos?",
     answer:
-      "No. VeditoPlay plays your selected media directly in your browser using native File APIs and temporary object URLs. Your local video files are never uploaded to any server.",
+      "No. VeditoPlay plays your selected media directly in your browser using native File APIs and temporary local object URLs. Your video files stay private on your device and are never uploaded to any server.",
   },
   {
     question: "How do I open a video?",
     answer:
-      "Click Open Video in the player or choose a folder in Files (This PC). You can also drag and drop video files directly onto the player window.",
+      "Click Open Video in the player or choose a folder in Files (This PC). You can also drag and drop local video files directly onto the player window.",
   },
   {
     question: "How do I install VeditoPlay?",
@@ -48,5 +48,17 @@ export const VEDITOPLAY_FAQS: FaqEntry[] = [
     question: "Does VeditoPlay require an account?",
     answer:
       "No account, login, or registration is required. Your playlists, preferences, and recently played progress are stored locally on your device.",
+  },
+  {
+    question:
+      "Can I play local videos on Windows PC or Mac for free without downloading software?",
+    answer:
+      "Yes. VeditoPlay runs directly in modern desktop and mobile browsers on Windows 10/11, macOS, Linux, ChromeOS, Android, and iOS—so you can play local videos immediately for free without installing an executable, or optionally install it as a lightweight PWA.",
+  },
+  {
+    question:
+      "How does VeditoPlay differ from simple browser video players?",
+    answer:
+      "Unlike single-file drop players, VeditoPlay includes a permission-based This PC folder explorer, persistent IndexedDB playlists and resume history, full aspect ratio and display modes (Fit, Fill, Stretch, Zoom, Center), rotation/mirroring, color filters, customizable SRT/VTT subtitles, and an offline-capable PWA shell—all free with zero uploads.",
   },
 ];

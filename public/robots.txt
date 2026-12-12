@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://veditoplay.vercel.app/sitemap.xml
+Sitemap: https://veditoplay.pdfedito.net/sitemap.xml

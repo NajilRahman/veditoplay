@@ -17,6 +17,18 @@ export const metadata = buildPageMetadata({
   description:
     "Play videos directly from your device with VeditoPlay, a free customizable video player. Enjoy fullscreen, subtitles, playlists, playback controls and offline PWA installation.",
   path: "/",
+  absoluteTitle: true,
+  keywords: [
+    "free online video player",
+    "free video player for PC",
+    "free browser video player",
+    "play local videos online",
+    "free video player for Windows",
+    "installable web video player",
+    "free video player with subtitles",
+    "customizable video player",
+    "online video player without uploading",
+  ],
 });
 
 export default function HomePage() {
@@ -27,7 +39,7 @@ export default function HomePage() {
       name: "VeditoPlay",
       url: SITE_URL,
       description:
-        "A free, modern, customizable video player that plays videos directly from your device.",
+        "A free, modern, customizable online video player that plays local videos directly from your device without uploading.",
     },
     {
       "@context": "https://schema.org",
@@ -35,26 +47,57 @@ export default function HomePage() {
       name: "VeditoPlay",
       url: SITE_URL,
       logo: `${SITE_URL}/icons/icon-512.png`,
+      sameAs: ["https://github.com/NajilRahman/veditoplay"],
     },
     {
       "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
+      "@type": ["SoftwareApplication", "WebApplication"],
       name: "VeditoPlay",
       applicationCategory: "MultimediaApplication",
       operatingSystem: "Windows, macOS, Android, iOS, ChromeOS, Linux",
+      browserRequirements: "Requires HTML5 Video support in a modern browser",
+      isAccessibleForFree: true,
       url: `${SITE_URL}/player`,
+      screenshot: `${SITE_URL}/og-image.png`,
       offers: {
         "@type": "Offer",
         price: "0",
         priceCurrency: "USD",
       },
       featureList: [
-        "Play local video files directly without uploading",
-        "Custom This PC-style local folder explorer",
-        "SRT and WebVTT subtitle loading and styling",
-        "Display modes (Fit, Fill, Stretch, Zoom, Center) and rotation",
-        "Playlists, playback speed, and video color adjustments",
-        "Installable Progressive Web App with offline app shell",
+        "100% free local video playback directly in your browser with zero uploads",
+        "Custom This PC-style local folder explorer with browser permission controls",
+        "SRT and WebVTT subtitle loading, conversion, styling, and delay sync",
+        "Display modes (Auto, Fit, Fill, Stretch, Zoom, Center), aspect ratios, rotation, and color filters",
+        "Persistent local playlists, favorites, shuffle, repeat, and resume playback",
+        "Installable offline-capable Progressive Web App (PWA) for Windows, macOS, Android, and iOS",
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      name: "How to play local videos for free with VeditoPlay",
+      description:
+        "Open and customize local video files directly in your browser without uploading them to a server.",
+      step: [
+        {
+          "@type": "HowToStep",
+          position: 1,
+          name: "Open VeditoPlay",
+          text: "Launch the free player in your browser or open the installed desktop or mobile app without signing in.",
+        },
+        {
+          "@type": "HowToStep",
+          position: 2,
+          name: "Select your video",
+          text: "Pick any video file or connect a video folder using browser-managed read permissions.",
+        },
+        {
+          "@type": "HowToStep",
+          position: 3,
+          name: "Enjoy watching",
+          text: "Control playback speed, subtitles, playlists, fullscreen, and aspect ratio smoothly on your device.",
+        },
       ],
     },
     {
@@ -79,7 +122,7 @@ export default function HomePage() {
         {/* Hero */}
         <section className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 sm:py-24">
           <p className="vp-clay-inset inline-flex items-center gap-2 rounded-full border bg-[var(--vp-secondary)] px-3.5 py-1 text-xs font-medium text-[var(--vp-text-secondary)]">
-            Your Personal Video Player • 100% Client-Side
+            Free Browser Video Player • Zero Uploads • No Account Required
           </p>
 
           <h1 className="mt-5 text-4xl font-bold tracking-tight text-[var(--vp-text)] sm:text-5xl">
@@ -99,7 +142,7 @@ export default function HomePage() {
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <h2 className="text-center text-2xl font-bold text-[var(--vp-text)]">
-              Built for Local Playback on Desktop and Mobile
+              A Free Video Player Built for Local Playback on PC and Mobile
             </h2>
             <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
               <article className="vp-clay-card rounded-2xl border bg-[var(--vp-secondary)] p-6">
@@ -107,12 +150,12 @@ export default function HomePage() {
                   <HardDrive className="h-5 w-5" />
                 </div>
                 <h3 className="mt-4 text-base font-semibold text-[var(--vp-text)]">
-                  Play Local Videos
+                  Play Local Videos Free
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-[var(--vp-text-secondary)]">
-                  Browse permitted folders inside our This PC-style explorer or
-                  open files directly from your device. Your videos stay private
-                  and are never uploaded.
+                  Browse permitted folders inside our Windows-style This PC
+                  explorer or open MP4, WebM, MOV, and MKV files directly from
+                  your device with zero uploads.
                 </p>
               </article>
 
@@ -125,8 +168,8 @@ export default function HomePage() {
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-[var(--vp-text-secondary)]">
                   Switch Fit, Fill, Stretch, Zoom, or Center modes, adjust
-                  aspect ratios, rotate or mirror video, apply color filters, and
-                  load custom .srt or .vtt subtitles.
+                  aspect ratios and playback speed, rotate or mirror video, tune
+                  color filters, and load .srt or .vtt subtitles.
                 </p>
               </article>
 
@@ -138,9 +181,9 @@ export default function HomePage() {
                   Install and Use Offline
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-[var(--vp-text-secondary)]">
-                  Install VeditoPlay as a Progressive Web App on Windows, macOS,
-                  Android, or iOS. Launch the cached app interface offline with
-                  playlists and resume history.
+                  Install VeditoPlay free as a standalone desktop or mobile PWA
+                  on Windows, macOS, Android, or iOS. Launch the cached app
+                  offline with playlists and resume history.
                 </p>
               </article>
             </div>

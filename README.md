@@ -96,7 +96,7 @@ Optional public variable for canonical URLs, Open Graph metadata, and `sitemap.x
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | `https://veditoplay.vercel.app` | Base public URL of your deployed VeditoPlay instance (no trailing slash). |
+| `NEXT_PUBLIC_SITE_URL` | `https://veditoplay.pdfedito.net` | Base public URL of your deployed VeditoPlay instance (no trailing slash). |
 
 Copy `.env.example` to `.env.local` if you want to customize `NEXT_PUBLIC_SITE_URL`.
 
@@ -140,7 +140,7 @@ VeditoPlay requires **no backend, no database, and no paid add-ons** and deploys
 
 Or deploy manually:
 1. Import `NajilRahman/veditoplay` in [Vercel](https://vercel.com/new).
-2. Optionally add `NEXT_PUBLIC_SITE_URL` under **Settings → Environment Variables** (for example `https://veditoplay.vercel.app`).
+2. Optionally add `NEXT_PUBLIC_SITE_URL` under **Settings → Environment Variables** (for example `https://veditoplay.pdfedito.net`).
 3. Click **Deploy**. Vercel runs `npm run build` automatically and serves all Next.js pages, manifest, service worker, and static assets over HTTPS.
 
 ---

@@ -3,18 +3,41 @@ import Link from "next/link";
 import { PublicFooter } from "@/components/home/PublicFooter";
 import { PublicHeader } from "@/components/home/PublicHeader";
 import { VeditoLogo } from "@/components/ui/VeditoLogo";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, SITE_URL } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
   title: "About VeditoPlay - Free Local Browser Video Player",
   description:
-    "Learn about VeditoPlay, our client-side architecture, privacy commitment, open-source technology stack, and third-party licenses.",
+    "Learn about VeditoPlay, a free client-side video player for Windows, Mac, Android, and iOS with zero uploads, browser permissions, and open-source technology.",
   path: "/about",
+  keywords: [
+    "about veditoplay",
+    "free open source web video player",
+    "private local browser video player",
+  ],
 });
 
 export default function AboutPage() {
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "About",
+        item: `${SITE_URL}/about`,
+      },
+    ],
+  };
+
   return (
     <div className="flex min-h-screen flex-col bg-[var(--vp-bg)] text-[var(--vp-text)]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <PublicHeader />
 
       <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-10 sm:px-6 space-y-8">

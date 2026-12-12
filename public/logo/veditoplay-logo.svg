@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 96" fill="none">
+  <defs>
+    <linearGradient id="vedito-wordmark-orange" x1="16" y1="12" x2="82" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFA21A" />
+      <stop offset="55%" stop-color="#FF8A00" />
+      <stop offset="100%" stop-color="#F26D00" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(8 6) scale(0.65625)">
+    <path
+      fill="url(#vedito-wordmark-orange)"
+      fill-rule="evenodd"
+      clip-rule="evenodd"
+      d="M36.5 16.8C27.2 13.8 18.6 20.1 17.6 29.8C15.9 46.5 15.9 81.5 17.6 98.2C18.6 107.9 27.2 114.2 36.5 111.2C56.8 104.6 86.4 88.2 103.8 75.8C111.7 70.1 111.7 57.9 103.8 52.2C86.4 39.8 56.8 23.4 36.5 16.8ZM39.8 39.2C37.6 38.4 35.4 39.9 35.1 42.3C34.2 51.6 34.2 76.4 35.1 85.7C35.4 88.1 37.6 89.6 39.8 88.8C53.2 84.0 72.1 73.8 82.6 66.2C84.2 65.1 84.2 62.9 82.6 61.8C72.1 54.2 53.2 44.0 39.8 39.2Z"
+    />
+  </g>
+  <text x="104" y="64" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="46" font-weight="700" letter-spacing="-1">
+    <tspan fill="#F5F5F5">Vedito</tspan><tspan fill="#FF8A00">Play</tspan>
+  </text>
+</svg>

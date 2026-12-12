@@ -1,103 +1,251 @@
-import Image from "next/image";
+import React from "react";
+import Link from "next/link";
+import {
+  Download,
+  FolderOpen,
+  HardDrive,
+  SlidersHorizontal,
+} from "lucide-react";
+import { HomeHeroButtons } from "@/components/home/HomeClientActions";
+import { PublicFooter } from "@/components/home/PublicFooter";
+import { PublicHeader } from "@/components/home/PublicHeader";
+import { VEDITOPLAY_FAQS } from "@/lib/faq-data";
+import { buildPageMetadata, SITE_URL } from "@/lib/seo";
 
-export default function Home() {
+export const metadata = buildPageMetadata({
+  title: "VeditoPlay - Free Online Video Player | Play Videos From Your Device",
+  description:
+    "Play videos directly from your device with VeditoPlay, a free customizable video player. Enjoy fullscreen, subtitles, playlists, playback controls and offline PWA installation.",
+  path: "/",
+});
+
+export default function HomePage() {
+  const structuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "VeditoPlay",
+      url: SITE_URL,
+      description:
+        "A free, modern, customizable video player that plays videos directly from your device.",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: "VeditoPlay",
+      url: SITE_URL,
+      logo: `${SITE_URL}/icons/icon-512.png`,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: "VeditoPlay",
+      applicationCategory: "MultimediaApplication",
+      operatingSystem: "Windows, macOS, Android, iOS, ChromeOS, Linux",
+      url: `${SITE_URL}/player`,
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+      },
+      featureList: [
+        "Play local video files directly without uploading",
+        "Custom This PC-style local folder explorer",
+        "SRT and WebVTT subtitle loading and styling",
+        "Display modes (Fit, Fill, Stretch, Zoom, Center) and rotation",
+        "Playlists, playback speed, and video color adjustments",
+        "Installable Progressive Web App with offline app shell",
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: VEDITOPLAY_FAQS.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    },
+  ];
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="flex min-h-screen flex-col bg-[var(--vp-bg)] text-[var(--vp-text)]">
+      <PublicHeader />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
+      <main className="flex-1">
+        {/* Hero */}
+        <section className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 sm:py-24">
+          <p className="vp-clay-inset inline-flex items-center gap-2 rounded-full border bg-[var(--vp-secondary)] px-3.5 py-1 text-xs font-medium text-[var(--vp-text-secondary)]">
+            Your Personal Video Player • 100% Client-Side
+          </p>
+
+          <h1 className="mt-5 text-4xl font-bold tracking-tight text-[var(--vp-text)] sm:text-5xl">
+            Your Videos. Your Player.
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-base text-[var(--vp-text-secondary)] sm:text-lg">
+            A free, simple video player that works directly from your device.
+          </p>
+
+          <HomeHeroButtons />
+        </section>
+
+        {/* Three Simple Feature Blocks */}
+        <section
+          id="features"
+          className="border-t border-[var(--vp-border)] bg-[var(--vp-secondary)]/50 py-14"
+        >
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <h2 className="text-center text-2xl font-bold text-[var(--vp-text)]">
+              Built for Local Playback on Desktop and Mobile
+            </h2>
+            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+              <article className="vp-clay-card rounded-2xl border bg-[var(--vp-secondary)] p-6">
+                <div className="vp-clay-btn-secondary flex h-11 w-11 items-center justify-center rounded-2xl border bg-[var(--vp-surface)] text-[var(--vp-accent)]">
+                  <HardDrive className="h-5 w-5" />
+                </div>
+                <h3 className="mt-4 text-base font-semibold text-[var(--vp-text)]">
+                  Play Local Videos
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-[var(--vp-text-secondary)]">
+                  Browse permitted folders inside our This PC-style explorer or
+                  open files directly from your device. Your videos stay private
+                  and are never uploaded.
+                </p>
+              </article>
+
+              <article className="vp-clay-card rounded-2xl border bg-[var(--vp-secondary)] p-6">
+                <div className="vp-clay-btn-secondary flex h-11 w-11 items-center justify-center rounded-2xl border bg-[var(--vp-surface)] text-[var(--vp-accent)]">
+                  <SlidersHorizontal className="h-5 w-5" />
+                </div>
+                <h3 className="mt-4 text-base font-semibold text-[var(--vp-text)]">
+                  Customize Your Player
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-[var(--vp-text-secondary)]">
+                  Switch Fit, Fill, Stretch, Zoom, or Center modes, adjust
+                  aspect ratios, rotate or mirror video, apply color filters, and
+                  load custom .srt or .vtt subtitles.
+                </p>
+              </article>
+
+              <article className="vp-clay-card rounded-2xl border bg-[var(--vp-secondary)] p-6">
+                <div className="vp-clay-btn-secondary flex h-11 w-11 items-center justify-center rounded-2xl border bg-[var(--vp-surface)] text-[var(--vp-accent)]">
+                  <Download className="h-5 w-5" />
+                </div>
+                <h3 className="mt-4 text-base font-semibold text-[var(--vp-text)]">
+                  Install and Use Offline
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-[var(--vp-text-secondary)]">
+                  Install VeditoPlay as a Progressive Web App on Windows, macOS,
+                  Android, or iOS. Launch the cached app interface offline with
+                  playlists and resume history.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        {/* How It Works */}
+        <section
+          id="how-it-works"
+          className="border-t border-[var(--vp-border)] py-14"
+        >
+          <div className="mx-auto max-w-5xl px-4 sm:px-6">
+            <h2 className="text-center text-2xl font-bold text-[var(--vp-text)]">
+              How It Works
+            </h2>
+            <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-3">
+              {[
+                {
+                  step: "1",
+                  title: "Open VeditoPlay",
+                  desc: "Launch the player in your browser or open the installed desktop or mobile app without signing in.",
+                },
+                {
+                  step: "2",
+                  title: "Select your video",
+                  desc: "Pick any video file or connect a video folder using browser-managed read permissions.",
+                },
+                {
+                  step: "3",
+                  title: "Enjoy watching",
+                  desc: "Control playback speed, subtitles, playlists, fullscreen, and aspect ratio smoothly on your device.",
+                },
+              ].map((item) => (
+                <div
+                  key={item.step}
+                  className="vp-clay-card rounded-2xl border bg-[var(--vp-secondary)] p-5"
+                >
+                  <span className="vp-clay-btn-primary inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--vp-accent)] text-xs font-bold text-[#17191D]">
+                    {item.step}
+                  </span>
+                  <h3 className="mt-3 text-base font-semibold text-[var(--vp-text)]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--vp-text-secondary)]">
+                    {item.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-8 flex justify-center">
+              <Link
+                href="/files"
+                className="vp-clay-btn-secondary inline-flex items-center gap-2 rounded-2xl border bg-[var(--vp-secondary)] px-4 py-2.5 text-xs font-semibold text-[var(--vp-text)] hover:bg-[var(--vp-surface)]"
+              >
+                <FolderOpen className="h-4 w-4 text-[var(--vp-accent)]" />
+                Explore Files (This PC)
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* Visible FAQ Section */}
+        <section
+          id="faq"
+          className="border-t border-[var(--vp-border)] bg-[var(--vp-secondary)]/40 py-14"
+        >
+          <div className="mx-auto max-w-4xl px-4 sm:px-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-2xl font-bold text-[var(--vp-text)]">
+                Frequently Asked Questions
+              </h2>
+              <Link
+                href="/faq"
+                className="text-xs font-medium text-[var(--vp-accent)] hover:underline"
+              >
+                Dedicated FAQ Page →
+              </Link>
+            </div>
+
+            <div className="mt-6 space-y-3">
+              {VEDITOPLAY_FAQS.map((item) => (
+                <details
+                  key={item.question}
+                  className="vp-clay-card rounded-2xl border bg-[var(--vp-secondary)] p-4"
+                >
+                  <summary className="cursor-pointer list-none text-sm font-semibold text-[var(--vp-text)]">
+                    {item.question}
+                  </summary>
+                  <p className="mt-2.5 text-xs leading-relaxed text-[var(--vp-text-secondary)]">
+                    {item.answer}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+
+      <PublicFooter />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
     </div>
   );
 }

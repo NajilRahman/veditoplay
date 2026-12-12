@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { VeditoProvider } from "@/context/VeditoProvider";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
@@ -90,6 +91,7 @@ export default function RootLayout({
     >
       <body className={`${inter.className} antialiased`}>
         <VeditoProvider>{children}</VeditoProvider>
+        <Analytics />
       </body>
     </html>
   );

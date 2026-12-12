@@ -89,6 +89,21 @@ export default function RootLayout({
       data-theme="dark"
       className={`${inter.variable} ${jetbrainsMono.variable}`}
     >
+      <head>
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-KSZ3JL77"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+            `,
+          }}
+        />
+      </head>
       <body className={`${inter.className} antialiased`}>
         <VeditoProvider>{children}</VeditoProvider>
         <Analytics />

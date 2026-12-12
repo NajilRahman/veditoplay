@@ -99,9 +99,11 @@ export default function PrivacyPage() {
               5. Aggregated Traffic Analytics
             </h2>
             <p>
-              VeditoPlay uses privacy-focused, cookieless Vercel Web Analytics
-              to measure basic aggregated page views without tracking your
-              local video filenames, playlists, or personal media.
+              VeditoPlay uses Vercel Web Analytics and Google Tag / Google
+              Analytics (<code>GTM-KSZ3JL77</code>) to measure basic website
+              visits and page performance. Your local video files, filenames,
+              folders, and playlists remain on your device and are never
+              uploaded or shared with analytics providers.
             </p>
           </section>
         </article>

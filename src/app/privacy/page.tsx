@@ -93,6 +93,17 @@ export default function PrivacyPage() {
               personal video files.
             </p>
           </section>
+
+          <section className="space-y-2 text-sm leading-relaxed text-[var(--vp-text-secondary)]">
+            <h2 className="text-base font-semibold text-[var(--vp-text)]">
+              5. Aggregated Traffic Analytics
+            </h2>
+            <p>
+              VeditoPlay uses privacy-focused, cookieless Vercel Web Analytics
+              to measure basic aggregated page views without tracking your
+              local video filenames, playlists, or personal media.
+            </p>
+          </section>
         </article>
       </main>
 
